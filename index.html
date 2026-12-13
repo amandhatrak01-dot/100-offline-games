@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Pagal Games Hub — 110 offline mini-games, unlimited masti.">
+  <title>PAGAL GAMES HUB — 110 Offline Games</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeBrand" aria-label="Pagal Games Hub home"><span class="brand-mark">P<span>✦</span></span><span>PAGAL <b>GAMES HUB</b></span></a>
+    <div class="header-actions">
+      <span class="offline"><i></i><span id="offlineLabel">OFFLINE READY</span></span>
+      <a class="instagram" href="https://www.instagram.com/aman_.xzz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @aman_.xzz">◎ <span>aman_.xzz</span></a>
+      <button class="icon-btn" id="soundToggle" aria-label="Toggle sound">♫</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="homeView">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> YOUR OFFLINE ARCADE UNIVERSE</div>
+          <h1>WELCOME TO<br><span class="gradient-text">PAGAL GAMES HUB</span></h1>
+          <p>110 Games. Unlimited Masti. Zero Internet.</p>
+          <div class="hero-buttons"><button class="btn btn-primary btn-large" id="startPlaying">▶ START PLAYING <span>↗</span></button><button class="btn btn-ghost" id="randomGame">⤨ Surprise me</button></div>
+          <div class="stats-row">
+            <div class="stat"><strong id="totalGames">110</strong><span>GAMES</span></div>
+            <div class="stat"><strong id="gamesPlayed">0</strong><span>PLAYED</span></div>
+            <div class="stat"><strong id="playerLevel">1</strong><span>LEVEL</span></div>
+            <div class="stat"><strong id="playerXp">0</strong><span>XP</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="arcade">🎮</div><span class="float-emoji emoji-a">👾</span><span class="float-emoji emoji-b">✨</span><span class="float-emoji emoji-c">🕹️</span><div class="art-caption">INSERT FUN<br><b>PRESS START</b></div></div>
+      </section>
+      <section class="quick-grid">
+        <article class="quick-card challenge-card"><div class="quick-icon">⚡</div><div><span class="mini-label">TODAY'S MISSION</span><h2 id="dailyTitle">Daily Challenge</h2><p id="dailyDescription">Play any game and earn XP.</p></div><button id="dailyButton" class="btn btn-small">PLAY →</button></article>
+        <article class="quick-card"><div class="quick-icon">🏆</div><div><span class="mini-label">PERSONAL BEST</span><h2 id="bestScore">0</h2><p id="bestGame">Your next record starts here.</p></div></article>
+        <article class="quick-card"><div class="quick-icon">🔥</div><div><span class="mini-label">PLAY STREAK</span><h2><span id="streakCount">0</span> days</h2><p>Keep the pagalpan alive.</p></div></article>
+      </section>
+      <section class="library" id="library">
+        <div class="section-title"><div><span class="mini-label">PICK YOUR POISON</span><h2>Game library <span id="libraryCount">110</span></h2></div><button class="text-btn" id="settingsButton">⚙ Settings</button></div>
+        <div class="toolbar">
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search 110 games..." autocomplete="off"></label>
+          <select id="sortSelect" aria-label="Sort games"><option value="popular">Sort: Featured</option><option value="az">Name: A to Z</option><option value="played">Most played</option></select>
+        </div>
+        <nav class="categories" id="categories" aria-label="Game categories"></nav>
+        <div id="gameGrid" class="game-grid" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden><span>🛸</span><h3>No games found</h3><p>Try another search or category.</p></div>
+      </section>
+      <section class="lower-grid">
+        <article class="lower-card"><div class="section-title"><div><span class="mini-label">BACK FOR MORE?</span><h2>Recently played</h2></div><span>◷</span></div><div id="recentGames" class="chip-list"><p class="muted">Your game history will show up here.</p></div></article>
+        <article class="lower-card"><div class="section-title"><div><span class="mini-label">YOUR ALL-STARS</span><h2>Favourites</h2></div><span>♡</span></div><div id="favoriteGames" class="chip-list"><p class="muted">Tap a card's ♡ to save it here.</p></div></article>
+        <article class="lower-card"><div class="section-title"><div><span class="mini-label">LOCAL HALL OF FAME</span><h2>Leaderboard</h2></div><span>♛</span></div><div id="leaderboard" class="leaderboard"></div></article>
+      </section>
+      <footer><span>MADE WITH <b>♥</b> & PAGALPAN BY <strong>aman_.xzz</strong></span><span>100% LOCAL · NO LOGIN · NO INTERNET NEEDED</span></footer>
+    </section>
+    <section id="gameView" class="game-view" hidden>
+      <div class="game-nav"><button class="text-btn" id="homeButton">← All games</button><span class="game-category-label" id="gameCategoryLabel"></span><button class="text-btn" id="fullscreenButton" title="Toggle fullscreen">⛶ Fullscreen</button></div>
+      <div class="game-shell">
+        <div class="game-heading"><div class="game-heading-icon" id="activeIcon"></div><div><span class="mini-label" id="activeCategory"></span><h1 id="activeTitle">Game</h1></div><button class="favorite-toggle" id="activeFavorite" aria-label="Toggle favourite">♡</button></div>
+        <p id="gameInstructions" class="game-instructions"></p>
+        <div class="game-stats"><span>SCORE <b id="scoreValue">0</b></span><span>BEST <b id="gameBest">0</b></span><span id="timerStat" hidden>TIME <b id="timerValue">0</b></span><label>DIFFICULTY <select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label></div>
+        <div id="playArea" class="play-area"></div>
+        <div class="game-controls"><button class="btn btn-primary" id="startGame">▶ Start game</button><button class="btn btn-ghost" id="pauseGame" disabled>Ⅱ Pause</button><button class="btn btn-ghost" id="restartGame">↻ Restart</button><span class="control-hint" id="controlHint"></span></div>
+        <div id="gameMessage" class="game-message" aria-live="polite"></div>
+      </div>
+      <div class="game-bottom"><span>Progress saves on this device only.</span><button class="text-btn" id="anotherGame">🎲 Pick another game</button></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="settingsDialog" class="settings-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close settings">×</button><span class="mini-label">YOUR LOCAL PROFILE</span><h2>Settings</h2><label class="setting-row">Player nickname<input id="nicknameInput" maxlength="20" placeholder="Pagal Player"></label><label class="setting-row setting-inline"><span>Enable sound effects</span><input id="soundSetting" type="checkbox" checked></label><label class="setting-row setting-inline"><span>Show playful cartoon surprises</span><input id="surpriseSetting" type="checkbox" checked></label><button class="btn btn-primary" id="saveSettings" value="save">Save settings</button><button class="btn btn-danger" id="resetProgress" type="button">Reset all progress</button></form></dialog>
+  <script>if('serviceWorker' in navigator && location.protocol !== 'file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>{document.getElementById('offlineLabel').textContent='OFFLINE READY'}).catch(()=>{document.getElementById('offlineLabel').textContent='OFFLINE MODE'}));}</script>
+</body>
+</html>

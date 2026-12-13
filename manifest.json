@@ -1,0 +1,18 @@
+{
+  "name": "Pagal Games Hub",
+  "short_name": "Pagal Games",
+  "description": "110 offline mini-games, unlimited masti.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b14",
+  "theme_color": "#090b14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
